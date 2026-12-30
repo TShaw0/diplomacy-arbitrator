@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Diplomacy map editor</title>
+<style>
+ body{font:14px sans-serif;margin:12px;display:flex;gap:16px;flex-wrap:wrap}
+ #side{width:340px} svg{border:1px solid #888;width:600px;height:600px;touch-action:none}
+ fieldset{margin-bottom:8px} input,select,button{margin:2px} #messages{white-space:pre-wrap}
+</style>
+<div id="side">
+ <input type="file" id="open" accept=".map"> <button id="save">Save .map</button>
+ <fieldset><legend>Add or update a space</legend>
+  <input id="name" placeholder="Name" size="8">
+  <select id="kind"><option>coastal</option><option>inland</option><option>island</option><option>sea</option></select>
+  <input id="coasts" placeholder="coasts: nc,sc" size="12">
+  <label><input type="checkbox" id="noconvoy">no convoy</label>
+  <button id="addSpace">Save space</button> <button id="delSpace">Delete</button>
+ </fieldset>
+ <fieldset><legend>List a neighbor</legend>
+  <select id="from"></select> lists <select id="to"></select>
+  <select id="mark"><option>coast</option><option>land</option><option>water</option></select>
+  <label><input type="checkbox" id="bridge">bridge</label>
+  <button id="addLink">Add</button>
+  <div id="list"></div>
+ </fieldset>
+ <div id="messages"></div>
+</div>
+<svg id="graph" viewBox="0 0 600 600"></svg>
+<script src="editor.js"></script>

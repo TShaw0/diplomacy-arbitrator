@@ -1,0 +1,15 @@
+[spaces]
+AAA  coastal
+BBB  coastal
+ISL  island
+SEA  sea
+SPA  coastal  coasts=nc,sc
+
+[connections]
+AAA:    BBB(coast) ISL(coast) SEA(water) SPA(land)
+BBB:    AAA(coast) ISL(coast) SEA(water)
+ISL:    AAA(coast) BBB(coast) SEA(water)
+SEA:    AAA(water) BBB(water) ISL(water) SPA/nc(water) SPA/sc(water)
+SPA:    AAA(land)
+SPA/nc: SEA(water)
+SPA/sc: SEA(water)
